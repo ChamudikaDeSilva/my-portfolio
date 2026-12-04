@@ -10,6 +10,7 @@ import {
   SectionEyebrow,
   SpotlightCard,
 } from "./ParallaxPrimitives";
+import { SkillIconBadge } from "./TechIcons";
 
 const CATEGORIES: Array<"All" | SkillItem["category"]> = [
   "All",
@@ -68,7 +69,7 @@ export function SkillsSection() {
           </div>
 
           {/* View Mode Toggle */}
-          <div className="inline-flex w-full self-start rounded-full border border-white/10 bg-white/[0.04] p-1 sm:w-auto">
+          <div className="inline-flex w-full shrink-0 self-start rounded-full border border-white/10 bg-white/[0.04] p-1 sm:w-auto">
             {[
               { id: "constellation", label: "Stack Grid", icon: Grid2X2 },
               { id: "meters", label: "Proficiency View", icon: BarChart3 },
@@ -82,7 +83,7 @@ export function SkillsSection() {
                   onClick={() =>
                     setViewMode(mode.id as "constellation" | "meters")
                   }
-                  className={`relative isolate inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition sm:flex-initial ${
+                  className={`relative isolate inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium transition sm:flex-initial ${
                     active
                       ? "text-white"
                       : "text-slate-400 hover:text-slate-200"
@@ -157,25 +158,30 @@ export function SkillsSection() {
                     transition={{ duration: 0.25 }}
                     whileHover={{ y: -4 }}
                   >
-                    <SpotlightCard className="h-full p-4">
-                      <div className="flex items-center justify-between gap-2">
-                        <span
-                          className={`h-2.5 w-2.5 rounded-full ${
-                            CATEGORY_DOT[skill.category]
-                          }`}
-                        />
-                        {skill.level && (
-                          <span className="font-mono text-[11px] text-slate-400">
-                            {skill.level}%
-                          </span>
-                        )}
+                    <SpotlightCard className="flex h-full flex-col justify-between p-4">
+                      <div className="flex items-start justify-between gap-2">
+                        <SkillIconBadge name={skill.name} />
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className={`h-2 w-2 rounded-full ${
+                              CATEGORY_DOT[skill.category]
+                            }`}
+                          />
+                          {skill.level && (
+                            <span className="font-mono text-[11px] text-slate-400">
+                              {skill.level}%
+                            </span>
+                          )}
+                        </div>
                       </div>
-                      <p className="mt-3 font-display text-sm font-bold text-white sm:text-base">
-                        {skill.name}
-                      </p>
-                      <p className="mt-1 font-mono text-[11px] text-slate-400">
-                        {skill.category}
-                      </p>
+                      <div className="mt-4">
+                        <p className="font-display text-sm font-bold text-white sm:text-base">
+                          {skill.name}
+                        </p>
+                        <p className="mt-0.5 font-mono text-[11px] text-slate-400">
+                          {skill.category}
+                        </p>
+                      </div>
                     </SpotlightCard>
                   </motion.div>
                 ))}
@@ -194,17 +200,18 @@ export function SkillsSection() {
                     transition={{ duration: 0.25 }}
                   >
                     <SpotlightCard className="p-4 sm:p-5">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex min-w-0 flex-wrap items-center gap-2">
-                          <span
-                            className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                              CATEGORY_DOT[skill.category]
-                            }`}
-                          />
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex min-w-0 flex-wrap items-center gap-2.5">
+                          <SkillIconBadge name={skill.name} compact />
                           <span className="font-display text-sm font-bold text-white sm:text-base">
                             {skill.name}
                           </span>
-                          <span className="rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-400">
+                          <span className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-slate-400">
+                            <span
+                              className={`h-1.5 w-1.5 rounded-full ${
+                                CATEGORY_DOT[skill.category]
+                              }`}
+                            />
                             {skill.category}
                           </span>
                         </div>

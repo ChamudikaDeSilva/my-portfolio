@@ -291,7 +291,7 @@ export function HeroSection() {
               handleCardPointerLeave();
             }}
             style={{ perspective: 1200 }}
-            className="relative mx-auto aspect-[3/3.9] w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[420px]"
+            className="relative mx-auto aspect-[4/4.4] w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[420px]"
           >
             {/* Rotating Orbital Halo */}
             <motion.div
@@ -355,7 +355,7 @@ export function HeroSection() {
                     sizes="(max-width: 768px) 90vw, 420px"
                     onLoad={() => setPortraitLoaded(true)}
                     onError={() => setPortraitLoaded(true)}
-                    className={`object-cover object-[58%_24%] transition-opacity duration-500 ${
+                    className={`object-cover object-top transition-opacity duration-500 ${
                       portraitLoaded ? "opacity-100" : "opacity-0"
                     }`}
                   />
@@ -416,7 +416,7 @@ export function HeroSection() {
                     sizes="(max-width: 768px) 90vw, 420px"
                     onLoad={() => setAvatarLoaded(true)}
                     onError={() => setAvatarLoaded(true)}
-                    className={`object-cover object-top transition-opacity duration-500 ${
+                    className={`object-cover object-center transition-opacity duration-500 ${
                       avatarLoaded ? "opacity-100" : "opacity-0"
                     }`}
                   />
