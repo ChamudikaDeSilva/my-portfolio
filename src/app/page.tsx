@@ -1,17 +1,63 @@
-import { AboutTimelineSection } from "@/components/AboutTimelineSection";
-import { ContactSection } from "@/components/ContactSection";
-import { Footer } from "@/components/Footer";
+import dynamic from "next/dynamic";
 import { HeroSection } from "@/components/HeroSection";
+import { InitialPageLoader, SectionSpinner } from "@/components/Loaders";
 import { Navbar } from "@/components/Navbar";
 import { ScrollProgressBar } from "@/components/ParallaxPrimitives";
-import { ProjectsSection } from "@/components/ProjectsSection";
-import { ServicesSection } from "@/components/ServicesSection";
-import { SkillsSection } from "@/components/SkillsSection";
 import { VelocityMarquee } from "@/components/VelocityMarquee";
+
+const AboutTimelineSection = dynamic(
+  () =>
+    import("@/components/AboutTimelineSection").then(
+      (mod) => mod.AboutTimelineSection
+    ),
+  {
+    loading: () => <SectionSpinner label="Loading Journey & Timeline..." />,
+  }
+);
+
+const ServicesSection = dynamic(
+  () =>
+    import("@/components/ServicesSection").then((mod) => mod.ServicesSection),
+  {
+    loading: () => <SectionSpinner label="Loading Capabilities..." />,
+  }
+);
+
+const SkillsSection = dynamic(
+  () => import("@/components/SkillsSection").then((mod) => mod.SkillsSection),
+  {
+    loading: () => <SectionSpinner label="Loading Technical Arsenal..." />,
+  }
+);
+
+const ProjectsSection = dynamic(
+  () =>
+    import("@/components/ProjectsSection").then((mod) => mod.ProjectsSection),
+  {
+    loading: () => <SectionSpinner label="Loading Case Studies..." />,
+  }
+);
+
+const ContactSection = dynamic(
+  () =>
+    import("@/components/ContactSection").then((mod) => mod.ContactSection),
+  {
+    loading: () => <SectionSpinner label="Loading Contact Hub..." />,
+  }
+);
+
+const Footer = dynamic(
+  () => import("@/components/Footer").then((mod) => mod.Footer),
+  {
+    loading: () => <SectionSpinner label="Loading Footer..." />,
+  }
+);
 
 export default function Home() {
   return (
     <div className="relative min-h-screen bg-[#05060b] text-[#f4f6fb] overflow-x-clip">
+      <InitialPageLoader />
+
       {/* Subtle Film Grain Atmosphere */}
       <div
         aria-hidden="true"

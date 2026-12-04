@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { HERO_METRICS, PROFILE } from "@/data/portfolio";
+import { OrbitalSpinner } from "./Loaders";
 import { AnimatedCounter, MagneticWrapper } from "./ParallaxPrimitives";
 
 export function HeroSection() {
@@ -30,6 +31,8 @@ export function HeroSection() {
   const [isFlipped, setIsFlipped] = useState(false);
   const [isCardHovered, setIsCardHovered] = useState(false);
   const [autoFlipEnabled, setAutoFlipEnabled] = useState(true);
+  const [portraitLoaded, setPortraitLoaded] = useState(false);
+  const [avatarLoaded, setAvatarLoaded] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -338,14 +341,23 @@ export function HeroSection() {
                   }}
                   className="absolute inset-0 overflow-hidden rounded-[2rem] border border-white/15 bg-[#0b0e1a] shadow-[0_30px_90px_rgba(0,0,0,0.75)]"
                 >
-                  {/* Full-bleed Original Photo */}
+                  {/* Full-bleed Original Photo + Loading Spinner */}
+                  {!portraitLoaded && (
+                    <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#0b0e1a]/90">
+                      <OrbitalSpinner size="md" label="Loading photo" />
+                    </div>
+                  )}
                   <Image
                     src={PROFILE.portrait}
                     alt="Chamudika De Silva — Original Portrait"
                     fill
                     priority
                     sizes="(max-width: 768px) 90vw, 420px"
-                    className="object-cover object-[58%_24%]"
+                    onLoad={() => setPortraitLoaded(true)}
+                    onError={() => setPortraitLoaded(true)}
+                    className={`object-cover object-[58%_24%] transition-opacity duration-500 ${
+                      portraitLoaded ? "opacity-100" : "opacity-0"
+                    }`}
                   />
 
                   {/* Subtle Top & Bottom Vignettes */}
@@ -391,13 +403,22 @@ export function HeroSection() {
                   }}
                   className="absolute inset-0 overflow-hidden rounded-[2rem] border border-[#ff4d6d]/35 bg-[#080b16] shadow-[0_30px_90px_rgba(0,0,0,0.8)]"
                 >
+                  {!avatarLoaded && (
+                    <div className="absolute inset-0 z-20 flex items-center justify-center bg-[#080b16]/90">
+                      <OrbitalSpinner size="md" label="Loading avatar" />
+                    </div>
+                  )}
                   <Image
                     src={PROFILE.avatar}
                     alt="Chamudika De Silva — Stylized Developer Avatar"
                     fill
-                    priority
+                    loading="lazy"
                     sizes="(max-width: 768px) 90vw, 420px"
-                    className="object-cover object-top"
+                    onLoad={() => setAvatarLoaded(true)}
+                    onError={() => setAvatarLoaded(true)}
+                    className={`object-cover object-top transition-opacity duration-500 ${
+                      avatarLoaded ? "opacity-100" : "opacity-0"
+                    }`}
                   />
 
                   <div
