@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#070911" />
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="url(#borderGrad)" stroke-width="2" />
+  <path
+    d="M42.5 22.5C39.8 19.2 35.8 17.5 31.2 17.5C22.8 17.5 16.5 23.8 16.5 32C16.5 40.2 22.8 46.5 31.2 46.5C35.8 46.5 39.8 44.8 42.5 41.5"
+    stroke="url(#strokeGrad)"
+    stroke-width="5.5"
+    stroke-linecap="round"
+  />
+  <circle cx="44" cy="32" r="4" fill="#38BDF8" />
+  <defs>
+    <linearGradient id="strokeGrad" x1="16" y1="16" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF4D6D" />
+      <stop offset="0.55" stop-color="#818CF8" />
+      <stop offset="1" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF4D6D" stop-opacity="0.6" />
+      <stop offset="1" stop-color="#38BDF8" stop-opacity="0.6" />
+    </linearGradient>
+  </defs>
+</svg>
